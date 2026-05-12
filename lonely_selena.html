@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM: ETERNAL BOND</title>
+    <style>
+        body {
+            background-color: #0b0014;
+            color: #bc13fe;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hidden { display: none; }
+
+        h1 { font-size: 2.2rem; text-shadow: 0 0 15px #bc13fe; margin-bottom: 30px; }
+
+        button {
+            background: transparent;
+            border: 2px solid #bc13fe;
+            color: #bc13fe;
+            padding: 15px 40px;
+            cursor: pointer;
+            margin: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: #bc13fe;
+            color: #0b0014;
+            box-shadow: 0 0 25px #bc13fe;
+        }
+
+        #visuals img {
+            max-width: 300px;
+            filter: drop-shadow(0 0 15px #bc13fe);
+            animation: fadeIn 1.5s ease-in;
+        }
+
+        .grave-container {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            margin-top: 20px;
+            animation: slideUp 2s ease-out;
+        }
+
+        .grave-art {
+            position: relative;
+            width: 160px;
+            height: 240px;
+            background: linear-gradient(145deg, #1a002a, #050008);
+            border: 2px solid #bc13fe;
+            border-radius: 80px 80px 5px 5px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 15px rgba(188, 19, 254, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 50px;
+        }
+
+        .grave-art::before, .grave-art::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            width: 70px;
+            height: 45px;
+            background: #1a002a;
+            border: 1px solid #bc13fe;
+            z-index: -1;
+        }
+        .grave-art::before { left: -25px; border-radius: 100% 0 100% 0; transform: rotate(-25deg); }
+        .grave-art::after { right: -25px; border-radius: 0 100% 0 100%; transform: rotate(25deg); }
+
+        .engraving-area {
+            width: 85%;
+            height: 75%;
+            border: 1px solid rgba(188, 19, 254, 0.4);
+            border-radius: 70px 70px 0 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .engraved-text {
+            color: rgba(255, 255, 255, 0.7);
+            text-shadow: -1px -1px 1px #000, 1px 1px 1px rgba(188, 19, 254, 0.5);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .name-txt { font-size: 1.1rem; margin-bottom: 5px; color: #bc13fe; }
+        .date-txt { font-size: 0.6rem; opacity: 0.8; }
+        .rip-txt { font-size: 0.7rem; margin-bottom: 15px; opacity: 0.5; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(100px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="screen1">
+        <h1>DO YOU WANT TO ENTER?</h1>
+        <button onclick="nextStep()">YES</button>
+        <button onmouseover="moveButton(this)">NO</button>
+    </div>
+
+    <div id="screen2" class="hidden">
+        <h1>ARE YOU SURE?</h1>
+        <button onclick="startExperience()">YES</button>
+        <button onclick="location.reload()">NO</button>
+    </div>
+
+    <div id="main-experience" class="hidden">
+        <h2 id="lyrics" style="min-height: 60px; text-shadow: 0 0 10px #bc13fe;"></h2>
+        <div id="visuals"></div>
+    </div>
+
+    <audio id="mySong"><source src="lonely_final.mp3" type="audio/mpeg"></audio>
+
+    <script>
+        const lyrics = document.getElementById('lyrics');
+        const visuals = document.getElementById('visuals');
+        const song = document.getElementById('mySong');
+
+        function nextStep() {
+            document.getElementById('screen1').classList.add('hidden');
+            document.getElementById('screen2').classList.remove('hidden');
+        }
+
+        function moveButton(btn) {
+            btn.style.position = 'absolute';
+            btn.style.top = Math.random() * 80 + 'vh';
+            btn.style.left = Math.random() * 80 + 'vw';
+        }
+
+        function startExperience() {
+            document.getElementById('screen2').classList.add('hidden');
+            document.getElementById('main-experience').classList.remove('hidden');
+            song.play();
+
+            // 1. And if you go 
+            setTimeout(() => {
+                lyrics.innerText = "AND IF YOU GO...";
+                visuals.innerHTML = '<img src="valise.png">';
+            }, 100);
+
+            // 2. I wanna go with you 
+            setTimeout(() => {
+                lyrics.innerText = "I WANNA GO WITH YOU...";
+                visuals.innerHTML = '<img src="hand_new.png">';
+            }, 3500);
+
+            // 3. If you die 
+            setTimeout(() => {
+                lyrics.innerText = "IF YOU DIE...";
+                visuals.innerHTML = '<img src="fallen.png">';
+            }, 7500);
+
+            // 4. I'm gonna die with you 
+            setTimeout(() => {
+                lyrics.innerText = "I'M GONNA DIE WITH YOU...";
+                visuals.innerHTML = `
+                    <div class="grave-container">
+                        <div class="grave-art">
+                            <div class="engraving-area">
+                                <div class="engraved-text rip-txt">R.I.P</div>
+                                <div class="engraved-text name-txt">SELENA</div>
+                                <div class="engraved-text date-txt">18 FEB 2009</div>
+                            </div>
+                        </div>
+                        <div class="grave-art">
+                            <div class="engraving-area">
+                                <div class="engraved-text rip-txt">R.I.P</div>
+                                <div class="engraved-text name-txt">SAMOUL</div>
+                                <div class="engraved-text date-txt">09 AUG 2010</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }, 10500);
+        }
+    </script>
+</body>
+</html>
